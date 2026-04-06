@@ -50,7 +50,7 @@ const DepartmentCard = ({
               
               <div className="space-y-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-police-gold/30 flex-shrink-0">
+                  <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-police-gold/30 flex-shrink-0">
                     <img src={hod.image} alt={hod.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                   </div>
                   <div>

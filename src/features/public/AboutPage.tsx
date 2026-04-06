@@ -297,7 +297,7 @@ export const AboutPage = () => {
                 </div>
               </div>
             </div>
-            <div className="h-48 md:h-64 rounded-2xl overflow-hidden grayscale hover:grayscale-0 transition-all duration-500">
+            <div className="h-64 md:h-96 rounded-2xl overflow-hidden grayscale hover:grayscale-0 transition-all duration-500">
   <iframe
     src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d3905.223864065086!2d8.80031837356848!3d11.819588839090098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1spolac!5e0!3m2!1sen!2sng!4v1774516269642!5m2!1sen!2sng"
     className="w-full h-full border-0"

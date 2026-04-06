@@ -7,7 +7,7 @@ const DeanProfile = ({ name, bio, image, email }: { name: string, bio: string, i
     <div className="flex flex-col md:flex-row gap-10 items-center md:items-start">
       <motion.div 
         whileHover={{ scale: 1.02 }}
-        className="w-32 h-32 md:w-48 md:h-48 rounded-4xl overflow-hidden shrink-0 border-8 border-slate-50 shadow-inner relative"
+        className="w-40 h-40 md:w-64 md:h-64 rounded-4xl overflow-hidden shrink-0 border-8 border-slate-50 shadow-inner relative"
       >
         <img src={image} alt={name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" referrerPolicy="no-referrer" />
         <div className="absolute inset-0 bg-police-blue/10 group-hover:bg-transparent transition-colors"></div>
@@ -368,7 +368,7 @@ His vision for the academy is one of global recognition, where technology and tr
               whileHover={{ y: -12 }}
               className="bg-white p-12 rounded-[56px] border border-slate-100 shadow-sm flex flex-col lg:flex-row items-center gap-10 group transition-all duration-500 hover:shadow-2xl"
             >
-              <div className="w-40 h-40 rounded-4xl overflow-hidden shrink-0 shadow-2xl group-hover:scale-105 transition-transform duration-700 grayscale group-hover:grayscale-0">
+              <div className="w-52 h-52 rounded-4xl overflow-hidden shrink-0 shadow-2xl group-hover:scale-105 transition-transform duration-700 grayscale group-hover:grayscale-0">
                 <img src="https://picsum.photos/seed/registrar/400/400" alt="Registrar" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
               </div>
               <div className="grow">
@@ -398,7 +398,7 @@ His vision for the academy is one of global recognition, where technology and tr
               whileHover={{ y: -12 }}
               className="bg-white p-12 rounded-[56px] border border-slate-100 shadow-sm flex flex-col lg:flex-row items-center gap-10 group transition-all duration-500 hover:shadow-2xl"
             >
-              <div className="w-40 h-40 rounded-4xl overflow-hidden shrink-0 shadow-2xl group-hover:scale-105 transition-transform duration-700 grayscale group-hover:grayscale-0">
+              <div className="w-52 h-52 rounded-4xl overflow-hidden shrink-0 shadow-2xl group-hover:scale-105 transition-transform duration-700 grayscale group-hover:grayscale-0">
                 <img src="https://picsum.photos/seed/librarian/400/400" alt="Librarian" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
               </div>
               <div>
@@ -447,7 +447,7 @@ His vision for the academy is one of global recognition, where technology and tr
               </div>
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-6">
-                  <div className="h-64 rounded-[40px] overflow-hidden shadow-2xl">
+                  <div className="h-80 rounded-[40px] overflow-hidden shadow-2xl">
                     <img src="https://picsum.photos/seed/research1/600/800" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" alt="Research" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                   </div>
                   <div className="h-48 bg-police-gold rounded-[40px] p-8 flex flex-col justify-end">
@@ -460,7 +460,7 @@ His vision for the academy is one of global recognition, where technology and tr
                     <p className="text-white text-4xl font-display font-bold">12</p>
                     <p className="text-white/40 text-[10px] font-black uppercase tracking-widest">Global Patents</p>
                   </div>
-                  <div className="h-64 rounded-[40px] overflow-hidden shadow-2xl">
+                  <div className="h-80 rounded-[40px] overflow-hidden shadow-2xl">
                     <img src="https://picsum.photos/seed/research2/600/800" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" alt="Research" referrerPolicy="no-referrer" loading="lazy" decoding="async" />
                   </div>
                 </div>

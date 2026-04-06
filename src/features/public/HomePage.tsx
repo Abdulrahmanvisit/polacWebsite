@@ -145,7 +145,7 @@ const LatestNews = () => (
             transition={{ delay: i * 0.1 }}
             className="group cursor-pointer bg-white rounded-4xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500"
           >
-            <div className="relative h-64 overflow-hidden">
+            <div className="relative h-80 overflow-hidden">
               <img
                 src={news.image}
                 alt={news.title}
@@ -185,7 +185,7 @@ const PPROSection = () => (
   <section className="py-16 bg-slate-50 border-y border-slate-100">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="bg-white rounded-[40px] p-8 md:p-12 shadow-sm border border-slate-100 flex flex-col md:flex-row items-center gap-10">
-        <div className="w-64 h-64 md:w-80 md:h-80 rounded-4xl overflow-hidden shrink-0 border-4 border-slate-50 shadow-inner">
+          <div className="w-80 h-80 md:w-96 md:h-96 rounded-4xl overflow-hidden shrink-0 border-4 border-slate-50 shadow-inner">
           <img
             src="https://res.cloudinary.com/dvzlkdfxn/image/upload/v1773219822/badge1_jlhebb.jpg"
             alt="PPRO"

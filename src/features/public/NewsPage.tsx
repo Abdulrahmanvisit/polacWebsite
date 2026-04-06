@@ -7,7 +7,7 @@ const NewsCard = ({ title, category, date, excerpt, image }: { title: string, ca
     whileHover={{ y: -5 }}
     className="bg-white rounded-3xl overflow-hidden shadow-sm border border-blue-100 group cursor-pointer"
   >
-    <div className="h-56 overflow-hidden relative">
+    <div className="h-72 overflow-hidden relative">
       <img 
         src={image} 
         alt={title} 
