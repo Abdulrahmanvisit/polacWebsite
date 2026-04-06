@@ -352,10 +352,10 @@ export const AcademicWingPage = () => {
           
           <LeadershipProfile 
             title="Academic Provost"
-            name="Prof. Ibrahim Wudil"
+            name="Prof. Salisu Kazaure"
             role="Provost, Nigeria Police Academy"
             bio="Our mission is to bridge the gap between academic theory and police practice, ensuring our cadets are prepared for the complexities of modern law enforcement."
-            fullBio="Professor Ibrahim Wudil is a distinguished academic with over 30 years of experience in higher education and institutional leadership. As the Provost of the Nigeria Police Academy, he oversees the entire academic wing, ensuring that the curriculum remains rigorous, relevant, and aligned with national security objectives.
+            fullBio="Professor Salisu Kazaure is a distinguished academic with over 30 years of experience in higher education and institutional leadership. As the Provost of the Nigeria Police Academy, he oversees the entire academic wing, ensuring that the curriculum remains rigorous, relevant, and aligned with national security objectives.
 
 Under his leadership, the academy has seen a significant expansion in research output and international collaborations. He is committed to fostering an environment where academic freedom and professional discipline coexist to produce the next generation of law enforcement leaders.
 
