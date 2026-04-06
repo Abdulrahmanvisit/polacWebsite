@@ -571,7 +571,7 @@ const Footer = () => {
         <div className="border-t border-white/10 pt-12 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-widest">
           <div className="flex flex-col gap-2">
             <p>&copy; {new Date().getFullYear()} Nigeria Police Academy, Wudil. All rights reserved.</p>
-            <p className="text-police-gold/80">Contributors: Cadet Abdurrahman Muhammad Bello and Cadet Samuel Sambo</p>
+            <p className="text-police-gold/80">Contributors: Cadet Abdurrahman Muhammad Bello and Cadet Yakubu Samuel</p>
           </div>
           <div className="flex gap-8">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>

@@ -278,6 +278,22 @@ export const HomePage = () => {
     return () => clearInterval(timer);
   }, [slides.length]);
 
+  const isAdmissionOpen = false; // change to true when admissions are open
+
+  const admissionBanner = isAdmissionOpen
+    ? {
+        label: "Admissions Open: 13th Regular Course",
+        wrapper: "bg-emerald-500/10 border border-emerald-500/20",
+        text: "text-emerald-500",
+        dot: "bg-emerald-500",
+      }
+    : {
+        label: "Admission Closed",
+        wrapper: "bg-red-50 border border-red-200",
+        text: "text-red-600",
+        dot: "bg-red-500",
+      };
+
   return (
     <div className="bg-white">
       <section className="relative min-h-[95vh] flex items-center justify-center overflow-hidden bg-police-blue">
@@ -286,7 +302,7 @@ export const HomePage = () => {
           style={{ y: y1, opacity, willChange: "transform, opacity" }}
           className="absolute inset-0 z-0"
         >
-          <div className="absolute inset-0 bg-linear-to-b from-police-blue/5 via-transparent to-police-blue/40 z-20"></div>
+          <div className="absolute inset-0 bg-linear-to-b from-police-blue/40 via-police-blue/30 to-police-blue/70 z-20"></div>
           <AnimatePresence mode="wait">
             <motion.div
               key={currentImage}
@@ -322,14 +338,13 @@ export const HomePage = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="inline-flex items-center gap-3 px-6 py-2 bg-emerald-500/10 backdrop-blur-md border border-emerald-500/20 rounded-full mb-8"
+              className={`inline-flex items-center gap-3 px-6 py-2 rounded-full mb-8 backdrop-blur-md ${admissionBanner.wrapper}`}
             >
-              <span className="relative flex h-3 w-3">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+              <span className={`relative flex h-3 w-3 ${admissionBanner.dot}`}>
+                <span className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping"></span>
               </span>
-              <span className="text-emerald-500 text-[10px] font-black uppercase tracking-[0.3em]">
-                Admissions Open: 13th Regular Course
+              <span className={`text-[10px] font-black uppercase tracking-[0.3em] ${admissionBanner.text}`}>
+                {admissionBanner.label}
               </span>
             </motion.div>
 
