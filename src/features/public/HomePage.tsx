@@ -132,7 +132,7 @@ const LatestNews = () => (
             image: "https://res.cloudinary.com/dvzlkdfxn/image/upload/v1773152153/hero1_tbn2u4.jpg",
             category: "GRADUATION",
             date: "Nov 15, 2026",
-            location: "Wudil, Kano",
+            location: "Wudil, Knpm ano",
             title: "7th Regular Course Graduation Ceremony Announced",
             excerpt: "The Nigeria Police Academy announces the upcoming graduation ceremony for the 7th Regular Course cadets. Family members and dignitaries are invited to witness the historic event.",
           },

@@ -116,7 +116,7 @@ export const AdmissionPage = () => {
               whileHover={{ y: -8 }}
               className="bg-white p-12 rounded-[56px] shadow-2xl border border-slate-100 flex flex-col items-center text-center group transition-all duration-500"
             >
-              <div className="w-24 h-24 bg-police-red rounded-4xl flex items-center justify-center mb-10 group-hover:bg-police-gold transition-all duration-500 shadow-xl shadow-police-red/10">
+              <div className="w-24 h-24 bg-police-green rounded-4xl flex items-center justify-center mb-10 group-hover:bg-police-gold transition-all duration-500 shadow-xl shadow-police-green/10">
                 <Info className="w-10 h-10 text-white group-hover:text-police-blue transition-colors" />
               </div>
               <h3 className="text-3xl font-display font-black text-police-blue mb-6 uppercase tracking-tighter">Admission Requirements</h3>
@@ -125,7 +125,7 @@ export const AdmissionPage = () => {
               </p>
               <button
                 onClick={() => setShowRequirements(true)}
-                className="w-full py-6 bg-police-red text-white font-black text-[11px] uppercase tracking-[0.2em] rounded-full hover:bg-red-600 transition-all shadow-2xl shadow-police-red/20 flex items-center justify-center gap-3"
+                className="w-full py-6 bg-police-green text-white font-black text-[11px] uppercase tracking-[0.2em] rounded-full hover:bg-emerald-700 transition-all shadow-2xl shadow-police-green/20 flex items-center justify-center gap-3"
               >
                 View Requirements <ArrowDown className="w-4 h-4 animate-bounce" />
               </button>

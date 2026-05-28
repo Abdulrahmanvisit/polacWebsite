@@ -227,202 +227,113 @@ const Navbar = () => {
           {/* Mobile Nav */}
       <AnimatePresence>
         {isOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-police-blue/90 backdrop-blur-xl z-60 lg:hidden"
-              onClick={() => setIsOpen(false)}
-            />
-            <motion.div
-              initial={{ x: '100%', opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: '100%', opacity: 0 }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-police-blue z-70 lg:hidden shadow-2xl border-l border-white/10 flex flex-col"
-            >
-              <div className="p-8 flex items-center justify-between border-b border-white/5 bg-police-blue/50 backdrop-blur-md sticky top-0 z-10">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-police-gold/10 rounded-2xl flex items-center justify-center border border-police-gold/20">
-                    <Shield className="w-7 h-7 text-police-gold" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-display font-black text-2xl text-white tracking-tighter">POLAC</span>
-                    <span className="text-[8px] uppercase tracking-[0.3em] text-police-gold font-black">Nigeria Police Academy</span>
-                  </div>
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="absolute top-full left-0 right-0 w-full bg-police-blue z-70 lg:hidden shadow-2xl border-t border-white/10 overflow-hidden"
+          >
+              <div className="px-4 py-4 flex items-center justify-between border-b border-white/10">
+                <div>
+                  <span className="font-display font-black text-lg text-white tracking-tighter">Menu</span>
+                  <p className="text-[10px] text-white/50 uppercase tracking-[0.35em]">Navigation</p>
                 </div>
                 <button 
                   onClick={() => setIsOpen(false)} 
-                  className="w-12 h-12 bg-white/5 rounded-2xl text-white flex items-center justify-center hover:bg-white/10 transition-all border border-white/10"
+                  className="w-11 h-11 bg-white/5 rounded-2xl text-white flex items-center justify-center hover:bg-white/10 transition-all border border-white/10"
                 >
-                  <X className="w-6 h-6" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="grow overflow-y-auto p-8 space-y-12">
-                {/* Search in Mobile */}
-                <div className="relative">
-                  <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-                  <input 
-                    type="text" 
-                    placeholder="Search Academy..." 
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-14 pr-6 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-police-gold/50 focus:bg-white/10 transition-all touch-manipulation"
-                  />
-                </div>
+              <div className="px-4 py-4 space-y-2">
+                {navLinks.map((link) => {
+                  const isDropdownOpen = mobileDropdowns[link.name];
 
-                <div className="space-y-2">
-                  {navLinks.map((link, idx) => {
-                    const Icon = link.name === 'Home' ? Shield : 
-                                link.name === 'About' ? Info : 
-                                link.name === 'Wings' ? Shield : 
-                                link.name === 'Admission' ? GraduationCap : 
-                                link.name === 'Portals' ? Globe : 
-                                link.name === 'News' ? FileText : ArrowRight;
-                    
-                    const isDropdownOpen = mobileDropdowns[link.name];
-                    
-                    return (
-                      <motion.div 
-                        key={link.name}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.05 }}
-                      >
-                        {link.href ? (
-                          link.external ? (
-                            <a
-                              href={link.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => setIsOpen(false)}
-                              className="flex items-center justify-between p-4 text-sm font-black uppercase tracking-[0.2em] rounded-2xl text-white/60 hover:text-white hover:bg-white/5 active:bg-white/10 transition-all touch-manipulation"
-                            >
-                              <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center">
-                                  <Icon className="w-5 h-5" />
-                                </div>
-                                {link.name}
-                              </div>
-                              <Globe className="w-5 h-5 opacity-50" />
-                            </a>
-                          ) : (
-                            <Link
-                              to={link.href}
-                              onClick={() => setIsOpen(false)}
-                              className={cn(
-                                "flex items-center justify-between p-4 text-sm font-black uppercase tracking-[0.2em] rounded-2xl transition-all touch-manipulation",
-                                location.pathname === link.href 
-                                  ? "bg-police-gold text-police-blue shadow-xl shadow-police-gold/20" 
-                                  : "text-white/60 hover:text-white hover:bg-white/5 active:bg-white/10"
-                              )}
-                            >
-                              <div className="flex items-center gap-4">
-                                <div className={cn(
-                                  "w-10 h-10 rounded-xl flex items-center justify-center transition-all",
-                                  location.pathname === link.href ? "bg-police-blue/20 text-police-blue" : "bg-white/5"
-                                )}>
-                                  <Icon className="w-5 h-5" />
-                                </div>
-                                {link.name}
-                              </div>
-                              <ArrowRight className={cn("w-5 h-5 transition-transform", location.pathname === link.href ? "opacity-100" : "opacity-50")} />
-                            </Link>
-                          )
+                  return (
+                    <div key={link.name} className="space-y-1">
+                      {link.href ? (
+                        link.external ? (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setIsOpen(false)}
+                            className="flex items-center justify-between w-full px-4 py-4 text-sm font-black uppercase tracking-[0.18em] rounded-2xl text-white/80 hover:text-white hover:bg-white/5 transition-all"
+                          >
+                            <span>{link.name}</span>
+                            <Globe className="w-4 h-4 opacity-60" />
+                          </a>
                         ) : (
-                          <div className="space-y-2">
-                            <button
-                              onClick={() => toggleMobileDropdown(link.name)}
-                              className="flex items-center justify-between w-full p-4 text-sm font-black uppercase tracking-[0.2em] rounded-2xl text-white/60 hover:text-white hover:bg-white/5 active:bg-white/10 transition-all touch-manipulation"
-                            >
-                              <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 bg-police-gold/10 rounded-xl flex items-center justify-center text-police-gold">
-                                  <Icon className="w-5 h-5" />
-                                </div>
-                                {link.name}
-                              </div>
-                              <ArrowRight className={cn("w-5 h-5 transition-transform duration-200", isDropdownOpen ? "rotate-90" : "")} />
-                            </button>
-                            
-                            <AnimatePresence>
-                              {isDropdownOpen && (
-                                <motion.div
-                                  initial={{ opacity: 0, height: 0 }}
-                                  animate={{ opacity: 1, height: 'auto' }}
-                                  exit={{ opacity: 0, height: 0 }}
-                                  transition={{ duration: 0.2 }}
-                                  className="overflow-hidden"
-                                >
-                                  <div className="grid grid-cols-1 gap-1 pl-6 pt-2">
-                                    {link.children?.map((child) => (
-                                      child.external ? (
-                                        <a
-                                          key={child.name}
-                                          href={child.href}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          onClick={() => setIsOpen(false)}
-                                          className="flex items-center gap-4 p-3 text-xs font-black uppercase tracking-[0.15em] text-white/50 hover:text-white hover:bg-white/5 active:bg-white/10 rounded-xl transition-all touch-manipulation"
-                                        >
-                                          <div className="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center">
-                                            <Globe className="w-4 h-4 text-police-gold/50" />
-                                          </div>
-                                          {child.name}
-                                        </a>
-                                      ) : (
-                                        <Link
-                                          key={child.name}
-                                          to={child.href}
-                                          onClick={() => setIsOpen(false)}
-                                          className="flex items-center gap-4 p-3 text-xs font-black uppercase tracking-[0.15em] text-white/50 hover:text-white hover:bg-white/5 active:bg-white/10 rounded-xl transition-all touch-manipulation"
-                                        >
-                                          <div className="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center">
-                                            <Shield className="w-4 h-4 text-police-gold/50" />
-                                          </div>
-                                          {child.name}
-                                        </Link>
-                                      )
-                                    ))}
-                                  </div>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
-                          </div>
-                        )}
-                      </motion.div>
-                    );
-                  })}
-                </div>
+                          <Link
+                            to={link.href}
+                            onClick={() => setIsOpen(false)}
+                            className={cn(
+                              "flex items-center justify-between w-full px-4 py-4 text-sm font-black uppercase tracking-[0.18em] rounded-2xl transition-all",
+                              location.pathname === link.href 
+                                ? "bg-police-gold text-police-blue" 
+                                : "text-white/80 hover:text-white hover:bg-white/5"
+                            )}
+                          >
+                            <span>{link.name}</span>
+                            <ArrowRight className="w-4 h-4 opacity-60" />
+                          </Link>
+                        )
+                      ) : (
+                        <div className="space-y-1">
+                          <button
+                            onClick={() => toggleMobileDropdown(link.name)}
+                            className="flex items-center justify-between w-full px-4 py-4 text-sm font-black uppercase tracking-[0.18em] rounded-2xl text-white/80 hover:text-white hover:bg-white/5 transition-all"
+                          >
+                            <span>{link.name}</span>
+                            <ArrowRight className={cn("w-4 h-4 transition-transform duration-200", isDropdownOpen ? "rotate-90" : "opacity-60")} />
+                          </button>
+
+                          {isDropdownOpen && (
+                            <div className="space-y-1 pl-4">
+                              {link.children?.map((child) => (
+                                child.external ? (
+                                  <a
+                                    key={child.name}
+                                    href={child.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => setIsOpen(false)}
+                                    className="block w-full px-4 py-3 text-xs font-black uppercase tracking-[0.15em] rounded-2xl text-white/70 hover:text-white hover:bg-white/5 transition-all"
+                                  >
+                                    {child.name}
+                                  </a>
+                                ) : (
+                                  <Link
+                                    key={child.name}
+                                    to={child.href}
+                                    onClick={() => setIsOpen(false)}
+                                    className="block w-full px-4 py-3 text-xs font-black uppercase tracking-[0.15em] rounded-2xl text-white/70 hover:text-white hover:bg-white/5 transition-all"
+                                  >
+                                    {child.name}
+                                  </Link>
+                                )
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
 
-              <div className="p-6 bg-police-blue/50 backdrop-blur-md border-t border-white/5 space-y-6">
+              <div className="px-4 py-4 border-t border-white/10">
                 <Link
                   to="/portal/login"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center gap-4 w-full py-5 bg-police-gold text-police-blue font-black rounded-2xl text-sm uppercase tracking-[0.2em] shadow-2xl shadow-police-gold/20 hover:scale-[1.02] active:scale-95 transition-all touch-manipulation"
+                  className="flex items-center justify-center w-full py-4 bg-police-gold text-police-blue font-black rounded-2xl text-sm uppercase tracking-[0.18em] shadow-xl shadow-police-gold/20 hover:bg-yellow-500 transition-all"
                 >
-                  <User className="w-5 h-5" />
                   Access Portal
                 </Link>
-                
-                <div className="flex justify-center gap-4">
-                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-white/40 hover:text-police-gold hover:bg-white/10 active:bg-white/20 transition-all touch-manipulation">
-                    <Facebook className="w-5 h-5" />
-                  </a>
-                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-white/40 hover:text-police-gold hover:bg-white/10 active:bg-white/20 transition-all touch-manipulation">
-                    <Twitter className="w-5 h-5" />
-                  </a>
-                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-white/40 hover:text-police-gold hover:bg-white/10 active:bg-white/20 transition-all touch-manipulation">
-                    <Instagram className="w-5 h-5" />
-                  </a>
-                </div>
-
-                <p className="text-center text-[9px] text-white/20 font-black uppercase tracking-[0.4em]">
-                  Middle Level Manpower Development
-                </p>
               </div>
             </motion.div>
-          </>
         )}
       </AnimatePresence>
     </nav>
